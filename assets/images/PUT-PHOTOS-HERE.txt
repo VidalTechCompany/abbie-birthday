@@ -1,0 +1,15 @@
+PUT YOUR PHOTOGRAPHS HERE
+=========================
+
+Add your own photos (jpg/png/webp) to this folder, then list them in
+js/content.js under `memories`, for example:
+
+    memories: [
+      { src: "assets/images/us-1.jpg", caption: "That golden afternoon" },
+      { src: "assets/images/us-2.jpg", caption: "You, laughing" },
+    ]
+
+If you leave `memories: []`, the gallery shows elegant romantic
+placeholders automatically — no broken images.
+
+Tip: landscape ~4:5 crops look best in the polaroid frames.

@@ -1,0 +1,78 @@
+/* ============================================================
+   ABBIE'S BIRTHDAY EXPERIENCE — responsive.css
+   Mobile-first refinements (base styles are already mobile-friendly).
+   ============================================================ */
+
+/* ---------- Phones (<= 480px): tighten type & spacing ---------- */
+@media (max-width: 480px) {
+  .chapter { padding-top: 3rem; padding-bottom: 3rem; }
+  .chapter__title { font-size: clamp(1.7rem, 8vw, 2.2rem); }
+  .chapter__subtitle { margin-bottom: 2rem; }
+
+  .hero { padding-top: 5rem; }
+  .hero__title { font-size: clamp(2.6rem, 15vw, 4rem); }
+  .hero__title-name { font-size: clamp(3.4rem, 20vw, 5.5rem); }
+  .hero__sub { margin-top: 1.2rem; }
+
+  .countdown__num { font-size: clamp(1.5rem, 7vw, 2.2rem); }
+  .countdown__unit { padding: 0.8rem 0.3rem; }
+
+  .letter__paper { padding: 1.6rem 1.2rem; font-size: 1.02rem; }
+
+  .music-player { gap: 0.5rem; padding: 0.5rem 0.7rem 0.5rem 0.5rem; }
+  .music-player__meta { max-width: 38vw; }
+  .music-player__visualizer { display: none; }
+
+  .finale__title { font-size: clamp(2.2rem, 12vw, 3.4rem); }
+  .finale__line { font-size: clamp(1.15rem, 5vw, 1.5rem); }
+}
+
+/* ---------- Very small phones (<= 360px) ---------- */
+@media (max-width: 360px) {
+  .music-player__meta { max-width: 30vw; }
+  .music-player__artist { display: none; }
+  .reason-card__front { font-size: 0.95rem; }
+  .reason-card__num { font-size: 1.3rem; }
+  .cake { width: 82vw; }
+  .countdown__grid { grid-template-columns: repeat(2, 1fr); }
+  .btn { padding: 0.9rem 1.4rem; font-size: 0.85rem; letter-spacing: 0.05em; }
+}
+
+/* ---------- Tablets & up ---------- */
+@media (min-width: 640px) {
+  .gallery { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .reasons__grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) {
+  .gallery { grid-template-columns: repeat(3, 1fr); }
+  .reasons__grid { grid-template-columns: repeat(4, 1fr); }
+  .chapter { padding-top: 10rem; padding-bottom: 10rem; }
+}
+
+/* ---------- Short viewports (landscape phones) ---------- */
+@media (max-height: 560px) and (orientation: landscape) {
+  .hero { min-height: auto; padding-top: 4rem; padding-bottom: 4rem; }
+  .envelope-screen { gap: 1rem; }
+  .scroll-cue { display: none; }
+}
+
+/* ---------- Touch devices: bigger tap targets ---------- */
+@media (hover: none) and (pointer: coarse) {
+  .btn { padding: 1rem 1.5rem; }
+  .music-player__toggle { width: 48px; height: 48px; }
+  .wax-seal { min-width: 60px; min-height: 60px; }
+  .finale__secret { width: 48px; height: 48px; }
+}
+
+/* ---------- Very large screens ---------- */
+@media (min-width: 1600px) {
+  :root { --maxw: 1180px; }
+}
+
+/* ---------- Print (safety) ---------- */
+@media print {
+  #particle-canvas, #petal-layer, .vignette, .music-player { display: none !important; }
+  body { background: #fff; color: #000; }
+}

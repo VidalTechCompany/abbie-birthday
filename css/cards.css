@@ -1,0 +1,116 @@
+/* ============================================================
+   cards.css — Entrance + expand/collapse animations for cards.
+   Performant: entrance uses opacity/transform; expand uses the
+   grid-template-rows 0fr -> 1fr technique (smooth, no JS measuring).
+   ============================================================ */
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+
+.info-card {
+  --i: 0;
+  opacity: 0;
+  transform: translateY(24px);
+  background: rgba(255, 248, 240, 0.04);
+  border: 1px solid rgba(216, 181, 109, 0.22);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease),
+    box-shadow 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+  transition-delay: calc(var(--i) * 80ms);
+  will-change: opacity, transform;
+}
+
+.info-card.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Toggle header ---- */
+.info-card__toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.3rem;
+  background: none;
+  border: none;
+  color: var(--ivory);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  text-align: left;
+}
+
+.info-card__icon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+.info-card__icon::before,
+.info-card__icon::after {
+  content: "";
+  position: absolute;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: transform 0.4s var(--ease), opacity 0.3s var(--ease);
+}
+.info-card__icon::before { top: 8px; left: 0; width: 18px; height: 2px; }
+.info-card__icon::after  { left: 8px; top: 0; width: 2px; height: 18px; }
+
+.info-card.is-open .info-card__icon::after {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+
+/* ---- Expandable content ---- */
+.info-card__content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+.info-card.is-open .info-card__content {
+  grid-template-rows: 1fr;
+}
+
+.info-card__inner { overflow: hidden; }
+
+.info-card__body {
+  padding: 0 1.3rem 1.3rem;
+  color: var(--blush);
+  font-size: 1rem;
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.4s var(--ease) 0.05s, transform 0.4s var(--ease) 0.05s;
+}
+.info-card.is-open .info-card__body {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Open state elevation ---- */
+.info-card.is-open {
+  border-color: rgba(216, 181, 109, 0.5);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(216, 181, 109, 0.18);
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .info-card,
+  .info-card__content,
+  .info-card__body,
+  .info-card__icon::before,
+  .info-card__icon::after {
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  .info-card { opacity: 1; transform: none; }
+}

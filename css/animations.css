@@ -1,0 +1,145 @@
+/* ============================================================
+   ABBIE'S BIRTHDAY EXPERIENCE — animations.css
+   Keyframes, petals, and motion-specific rules.
+   ============================================================ */
+
+/* ---------- Keyframes ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes riseIn {
+  from { transform: translateY(110%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+  50%      { opacity: 1;   transform: translateX(-50%) scale(1.06); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+@keyframes scrollDot {
+  0%   { transform: translateY(0); opacity: 1; }
+  70%  { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+@keyframes flicker {
+  0%   { transform: translateX(-50%) scale(1) rotate(-2deg); }
+  100% { transform: translateX(-50%) scale(1.08, 1.14) rotate(2deg); }
+}
+
+@keyframes smoke {
+  0%   { transform: translate(-50%, 0) scale(0.6); opacity: 0.6; }
+  100% { transform: translate(-50%, -40px) scale(1.4); opacity: 0; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%      { transform: scale(1.18); }
+  28%      { transform: scale(1); }
+  42%      { transform: scale(1.14); }
+  70%      { transform: scale(1); }
+}
+
+@keyframes eq {
+  0%, 100% { height: 4px; }
+  50%      { height: 14px; }
+}
+
+/* ---------- Rose petals ---------- */
+.petal {
+  position: absolute;
+  top: -8vh;
+  width: 16px;
+  height: 16px;
+  background:
+    radial-gradient(circle at 30% 30%, #f7c9d6, var(--blush) 55%, #e79bb0);
+  border-radius: 75% 10% 75% 10%;
+  opacity: 0.85;
+  will-change: transform, opacity;
+  animation: petalFall linear infinite;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.9; }
+  90% { opacity: 0.9; }
+  100% {
+    transform: translate3d(var(--drift, 60px), 110vh, 0) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- Envelope open flourish ---------- */
+.envelope-stage.is-celebrating {
+  animation: envelopeLift 1.4s var(--ease) forwards;
+}
+@keyframes envelopeLift {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.06); }
+  100% { transform: scale(1.02); }
+}
+
+/* ---------- Confetti piece ---------- */
+.confetti-piece {
+  position: fixed;
+  top: -12px;
+  width: 9px;
+  height: 14px;
+  z-index: 70;
+  will-change: transform, opacity;
+  animation: confettiFall linear forwards;
+  pointer-events: none;
+}
+
+@keyframes confettiFall {
+  0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(720deg); opacity: 0.9; }
+}
+
+/* ---------- Fireworks canvas is drawn in JS (birthday.js) ---------- */
+
+/* ============================================================
+   ACCESSIBILITY — prefers-reduced-motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .hero__title-line > span,
+  .hero__title-name > span { transform: none; opacity: 1; }
+
+  .reveal { opacity: 1; transform: none; }
+
+  .petal { display: none; }
+
+  #particle-canvas { opacity: 0.35; }
+}

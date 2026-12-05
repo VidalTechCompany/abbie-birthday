@@ -1,0 +1,14 @@
+PUT YOUR SONG HERE
+==================
+
+Save your audio file as:
+
+    assets/audio/birthday-song.mp3
+
+(or change `music.src` in js/content.js to another filename).
+
+The player only starts after the visitor interacts with the page.
+If this file is missing, the whole experience still works — the
+music player simply disables itself without errors.
+
+Please only use audio you have the right to use.
