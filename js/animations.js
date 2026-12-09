@@ -200,6 +200,91 @@ export function typewriter(el, paragraphs, { speed = 26, startDelay = 300 } = {}
 }
 
 /* ------------------------------------------------------------
+   Word-by-word reveal — sequential loading at reading pace
+   ------------------------------------------------------------ */
+export function wordReveal(el, text, { startDelay = 250, base = 150, perChar = 22 } = {}) {
+  if (!el) return Promise.resolve();
+
+  if (prefersReducedMotion()) {
+    el.textContent = text;
+    return Promise.resolve();
+  }
+
+  const words = text.trim().split(/\s+/);
+  el.textContent = "";
+
+  const spans = words.map((word, i) => {
+    const span = document.createElement("span");
+    span.className = "word";
+    span.textContent = word;
+    el.appendChild(span);
+    if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
+    return span;
+  });
+
+  return new Promise((resolve) => {
+    let i = 0;
+
+    function next() {
+      if (i >= spans.length) {
+        resolve();
+        return;
+      }
+      const word = words[i];
+      spans[i].classList.add("is-visible");
+      // Pause longer on sentence endings, a little on commas.
+      const pause = /[.!?]["')\]]?$/.test(word) ? 280
+        : /[,;:]["')\]]?$/.test(word) ? 120
+        : 0;
+      i++;
+      setTimeout(next, base + word.length * perChar + pause);
+    }
+
+    setTimeout(next, startDelay);
+  });
+}
+
+/* ------------------------------------------------------------
+   Finale sequence — reveal each line word by word, in order,
+   once the finale scrolls into view.
+   ------------------------------------------------------------ */
+export function initFinaleSequence(root = document.querySelector("#finale")) {
+  if (!root) return;
+
+  const lines = Array.from(root.querySelectorAll(".finale__line"));
+  if (!lines.length) return;
+
+  let played = false;
+  const play = () => {
+    if (played) return;
+    played = true;
+    (async () => {
+      for (const line of lines) {
+        await wordReveal(line, line.textContent);
+      }
+    })();
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    play();
+    return;
+  }
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          io.disconnect();
+          play();
+        }
+      });
+    },
+    { threshold: 0.35 }
+  );
+  io.observe(root);
+}
+
+/* ------------------------------------------------------------
    Lightweight parallax on scroll
    ------------------------------------------------------------ */
 export function setupParallax() {

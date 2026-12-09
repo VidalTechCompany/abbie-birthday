@@ -11,6 +11,7 @@ import {
   setupReveal,
   setupParallax,
   openEnvelope,
+  initFinaleSequence,
 } from "./animations.js";
 import { initMusic } from "./music.js";
 import { initGallery } from "./gallery.js";
@@ -21,7 +22,10 @@ import {
   initCake,
 } from "./birthday.js";
 
-function $(sel) { return document.querySelector(sel); }
+// Element selectors (ES module helper)
+function getElementSelector(sel) {
+  return document.querySelector(sel);
+}
 
 /* ---------- Populate editable text from CONTENT ---------- */
 function applyContent() {
@@ -89,6 +93,10 @@ function initSecret() {
 function boot() {
   applyContent();
 
+  // Mark reason cards as data-card so they are recognized by cards.js
+  document.getElementById("reasons-grid").addAttribute('data-card', 'true');
+  document.querySelectorAll('#reasons-grid button').forEach((btn) => btn.setAttribute('data-card', 'true'));
+
   // Lock scrolling behind the envelope until it is opened.
   document.body.classList.add("is-locked");
 
@@ -97,6 +105,7 @@ function boot() {
   initPetals($("#petal-layer"), 16);
   setupReveal();
   setupParallax();
+  initFinaleSequence($("#finale"));
 
   // Chapters
   initGallery(CONTENT.memories, $("#gallery"));
@@ -110,13 +119,12 @@ function boot() {
   });
   initSecret();
 
-  // Reusable card entrance + expand animations (no-op until [data-cards] exists)
-  initCards(document.querySelector("[data-cards]"), { accordion: false });
+  // Reusable card entrance + expand animations (no-op until [data-card] exists)
+  initCards(document.getElementById("reasons-grid"), { accordion: false });
 
   // Music (starts only after explicit interaction with the envelope)
   const music = initMusic(CONTENT.music);
   const startMusic = () => music.play();
-  $("#envelope").addEventListener("click", startMusic);
   $("#envelope-open").addEventListener("click", startMusic);
   $("#wax-seal").addEventListener("click", startMusic);
 

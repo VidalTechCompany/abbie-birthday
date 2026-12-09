@@ -49,10 +49,15 @@ export const CONTENT = {
      Add your own photographs to assets/images/ and list them here.
      Example entry: { src: "assets/images/our-photo.jpg", caption: "That day" }
      Leave the array empty to show elegant romantic placeholders. */
-  memories: [
-    // { src: "assets/images/memory-1.jpg", caption: "A moment to keep" },
-    // { src: "assets/images/memory-2.jpg", caption: "Golden hour" },
-  ],
+memories: [
+      { src: "assets/images/us-1.jpeg", caption: "That golden afternoon" },
+      { src: "assets/images/us-2.jpg", caption: "You, laughing" },
+      { src: "assets/images/us-3.jpeg", caption: "Sunset smile" },
+      { src: "assets/images/us-4.jpeg", caption: "Joyful hug" },
+      { src: "assets/images/us-5.jpeg", caption: "Peaceful moment" },
+      { src: "assets/images/us-6.jpeg", caption: "Another memory" },
+      { src: "assets/images/us-7.jpeg", caption: "More moments" },
+    ],
 
   /* ---------- Chapter 5 — 14 Reasons ----------
      Each item: { label: short front text, message: revealed appreciation }.
@@ -100,7 +105,7 @@ export const CONTENT = {
     // A valid placeholder track is included so the player works immediately.
     // Replace with your own song: set src to "assets/audio/birthday-song.mp3"
     // (or any filename) and update title/artist below.
-    src: "assets/audio/birthday-song.wav",
+    src: "assets/audio/birthday-song.mp3",
     title: "Until I Found You",
     artist: "Stephen Sanchez",
   },
