@@ -10,19 +10,19 @@ export const CONTENT = {
   /* ---------- Names & key dates ---------- */
   name: "Abbie",
   sender: "Vidal",
-  birthdayISO: "2026-12-14T00:00:00+03:00", // 14 Dec 2026, 00:00 East Africa Time (UTC+3)
+  birthdayISO: "2026-12-13T00:00:00+03:00", // 13 Dec 2026, 00:00 East Africa Time (UTC+3)
 
   /* ---------- Chapter 1 — Envelope ---------- */
   envelope: {
     whisper: "A little something special has been made for you...",
     cardTitle: "For Abbie",
-    cardDate: "14 · 12 · 2026",
+    cardDate: "13 · 12 · 2026",
     button: "OPEN YOUR SURPRISE",
   },
 
   /* ---------- Chapter 2 — Hero ---------- */
   hero: {
-    eyebrow: "14 December 2026",
+    eyebrow: "13 December 2026",
     line1: "Happy",
     line2: "Birthday,",
     name: "Abbie",

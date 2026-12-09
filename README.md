@@ -1,6 +1,6 @@
 # Abbie's Birthday Experience — 2026 ❤️
 
-A cinematic, romantic, single-page birthday experience for **Abbie** — 14 December 2026.
+A cinematic, romantic, single-page birthday experience for **Abbie** — 13 December 2026.
 Built with **HTML5 + CSS3 + Vanilla JavaScript (ES6+)** only. No frameworks, no build step, no backend.
 
 ---
@@ -11,7 +11,7 @@ Built with **HTML5 + CSS3 + Vanilla JavaScript (ES6+)** only. No frameworks, no 
 2. **The Hero Celebration** — animated typography, petals, golden particles, scroll cue.
 3. **A Letter From The Heart** — ivory stationery with a typewriter reveal.
 4. **Our Beautiful Memories** — polaroid gallery + cinematic lightbox (graceful placeholders if no photos).
-5. **14 Reasons To Celebrate Abbie** — 14 flip cards (for 14 December).
+5. **13 Reasons To Celebrate Abbie** — 13 flip cards (for 13 December).
 6. **Make A Wish** — interactive cake, light the candles, blow them out → confetti + Canvas fireworks.
 7. **The Final Surprise** — cinematic ending, editable signature, and a hidden message behind a little heart.
 
@@ -108,7 +108,7 @@ Then open the page, click the wax seal / **OPEN YOUR SURPRISE**, and enjoy.
 ---
 
 ## 🗓️ Countdown target
-`14 December 2026, 00:00 East Africa Time (UTC+3)` — set in `content.js` → `birthdayISO`.
+`13 December 2026, 00:00 East Africa Time (UTC+3)` — set in `content.js` → `birthdayISO`.
 Before the day it shows a live countdown; on/after the day it switches to celebration mode automatically (never a negative timer).
 
 ---
