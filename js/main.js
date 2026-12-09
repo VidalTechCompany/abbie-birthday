@@ -22,10 +22,8 @@ import {
   initCake,
 } from "./birthday.js";
 
-// Element selectors (ES module helper)
-function getElementSelector(sel) {
-  return document.querySelector(sel);
-}
+// ✅ FIX 1: Define $ as a shortcut for document.querySelector
+const $ = (selector) => document.querySelector(selector);
 
 /* ---------- Populate editable text from CONTENT ---------- */
 function applyContent() {
@@ -94,7 +92,8 @@ function boot() {
   applyContent();
 
   // Mark reason cards as data-card so they are recognized by cards.js
-  document.getElementById("reasons-grid").addAttribute('data-card', 'true');
+  // ✅ FIX 2: Changed .addAttribute() to .setAttribute()
+  document.getElementById("reasons-grid").setAttribute('data-card', 'true');
   document.querySelectorAll('#reasons-grid button').forEach((btn) => btn.setAttribute('data-card', 'true'));
 
   // Lock scrolling behind the envelope until it is opened.
@@ -144,8 +143,6 @@ function boot() {
   });
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", boot);
-} else {
+document.addEventListener("DOMContentLoaded", function () {
   boot();
-}
+});
