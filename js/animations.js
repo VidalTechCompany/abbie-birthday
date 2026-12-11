@@ -331,8 +331,10 @@ export function openEnvelope({ envelope, seal, button, screen, onReveal }) {
     const delay = reduce ? 60 : 1500;
 
     setTimeout(() => {
-      screen.classList.add("is-open");
-      document.body.classList.remove("is-locked");
+      if (screen) {
+        screen.classList.add("is-open");
+        document.body.classList.remove("is-locked");
+      }
       if (typeof onReveal === "function") onReveal();
     }, delay);
   }

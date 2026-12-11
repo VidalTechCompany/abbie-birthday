@@ -34,6 +34,23 @@ function applyContent() {
   $("#envelope-open").innerHTML =
     CONTENT.envelope.button + ' <span class="heart">❤️</span>';
 
+  // Envelope Story
+  $("#envelope-story").innerHTML = CONTENT.envelope.story
+    .split("\n\n")
+    .map(p => p.trim() ? `<p>${p.trim()}</p>` : '<hr class="story-break">')
+    .join("");
+
+  // Sharon's Toast Envelope
+  $(".sharon-toast .envelope-whisper").textContent = CONTENT.sharonToast.envelope.whisper;
+  $(".sharon-toast .envelope__letter-script").textContent = CONTENT.sharonToast.envelope.cardTitle;
+  $(".sharon-toast .envelope__letter-sub").textContent = CONTENT.sharonToast.envelope.cardDate;
+  $("#sharon-open").innerHTML =
+    CONTENT.sharonToast.envelope.button + ' <span class="heart">🥂</span>';
+
+  // Sharon's Toast Reveal
+  $("#sharon-reveal-body").innerHTML = CONTENT.sharonToast.paragraphs.map(p => `<p>${p}</p>`).join("");
+  $("#sharon-reveal-signature").textContent = CONTENT.sharonToast.signature;
+
   // Hero
   $(".hero__eyebrow").textContent = CONTENT.hero.eyebrow;
   $(".hero__title-line:nth-child(1) > span").textContent = CONTENT.hero.line1;
@@ -139,6 +156,35 @@ function boot() {
       const hero = $("#hero");
       hero.querySelectorAll(".hero__title-line > span, .hero__title-name > span")
         .forEach((s) => { s.style.animation = "none"; void s.offsetWidth; s.style.animation = ""; });
+      
+      // Enable Sharon's toast button after main envelope opens
+      setTimeout(() => {
+        const sharonBtn = $("#sharon-open");
+        if (sharonBtn) sharonBtn.disabled = false;
+      }, 800);
+    },
+  });
+
+  // Sharon's Toast Envelope
+  openEnvelope({
+    envelope: $("#sharon-envelope"),
+    seal: $("#sharon-wax-seal"),
+    button: $("#sharon-open"),
+    screen: null, // No full-screen overlay, just the envelope itself
+    onReveal: () => {
+      // Show Sharon's reveal section
+      const reveal = $("#sharon-reveal");
+      if (reveal) {
+        reveal.hidden = false;
+        // Initialize Sharon's gallery
+        initGallery(CONTENT.sharonToast.memories, $("#sharon-gallery"));
+        // Trigger reveal animations
+        reveal.querySelectorAll(".reveal").forEach((el) => {
+          el.style.animation = "none";
+          void el.offsetWidth;
+          el.style.animation = "";
+        });
+      }
     },
   });
 }

@@ -18,6 +18,55 @@ export const CONTENT = {
     cardTitle: "For Abbie",
     cardDate: "13 · 12 · 2026",
     button: "OPEN YOUR SURPRISE",
+    story: `The candle remembered every hand that had lit it.
+
+Not the match. Not the lighter. The *hand* — the tremor in the fingers, the held breath before the strike, the way a wrist turns inward when someone is trying not to be seen making a wish.
+
+This one had been burning for forty-seven minutes.
+
+Its wax had pooled into a shallow crater, golden and glowing, mapping the geometry of the room in flickering light: the spine of a paperback left face-down on the nightstand, the dent in the pillow where a head had been, the single earring caught in the sheets like a dropped secret.
+
+The flame did not know it was the last one.
+
+It only knew the rhythm of the air — the slow inhale, the longer exhale, the pause where a name almost formed on lips that had forgotten how to pray.
+
+Then the window exhaled.
+
+A gust, uninvited, slipping through the cracked sash. The flame did not sputter. It *leaned* — a dancer bowing to an unseen partner — and in that bow, the wax caught the draft just so, and the wick curled into itself, and the light did not go out so much as *fold inward*, collapsing into a thread of smoke that climbed the dark like a question no one had thought to ask.
+
+In the sudden dark, the room kept its secrets.
+
+But the smoke remembered.
+
+It rose, deliberate as a signature, curling around the bedpost, threading through the slats of the headboard, settling into the collar of a shirt draped over the chair — a shirt that still held the shape of shoulders, the ghost of cologne, the faintest trace of salt where a thumb had pressed too hard against fabric the night before.
+
+The shirt had been worn once since the funeral.
+
+The smoke knew this.
+
+The smoke knew everything.
+
+It had been there when the match struck. It had been there when the wish was made — *not for return, not for reversal, but for the courage to stay in the room long enough to let the dark have its say.*
+
+And now, as the first pale finger of dawn touched the windowsill, the smoke did something smoke is not supposed to do.
+
+It wrote.
+
+Not words. Not letters. A single line, drawn in grey ash on the sleeve of the shirt: a curve, ascending.
+
+A heartbeat line.
+
+Still beating.
+
+*Still.*
+
+---
+
+The shirt's owner would wake in forty-three minutes. She would find the line. She would press her thumb to it — the same thumb, the same pressure — and for the first time in three hundred and twelve days, she would not cry.
+
+She would strike a match.
+
+And the candle, waiting in the drawer, would remember her hand.`,
   },
 
   /* ---------- Chapter 2 — Hero ---------- */
@@ -45,19 +94,44 @@ export const CONTENT = {
     signatureName: "Vidal",
   },
 
+  /* ---------- Chapter 3.5 — Sharon's Toast ---------- */
+  sharonToast: {
+    envelope: {
+      whisper: "One more letter made its way here...",
+      cardTitle: "For Abbie",
+      cardDate: "From your person",
+      button: "READ SHARON'S TOAST",
+    },
+    paragraphs: [
+      "Hey birthday girl,",
+      "Vidal asked me to add something. Said the site needed more 'chaos energy.' He's not wrong.",
+      "We've been through a lot — the good, the messy, the 3am conversations, the silent drives, the inside jokes that make zero sense to anyone else. You're my witness. My constant. The person who knows my order before I say it.",
+      "So here's my toast: May this year bring you adventures that scare you a little, love that feels like home, and at least one night where we laugh until we can't breathe.",
+      "Happy birthday, sister. You're stuck with me. — Sharon",
+    ],
+    signature: "— Sharon",
+    // Sharon's photos - add your high-quality images here
+    memories: [
+      { src: "assets/images/468A1606.jpg.jpeg", caption: "The laugh that starts it all" },
+      { src: "assets/images/468A1607.jpg.jpeg", caption: "Caught in the act" },
+      { src: "assets/images/468A1611.jpg.jpeg", caption: "Partner in crime" },
+      { src: "assets/images/468A1613.jpg.jpeg", caption: "The look only we understand" },
+      { src: "assets/images/468A1618.jpg.jpeg", caption: "Us. Always." },
+      { src: "assets/images/468A1620.jpg.jpeg", caption: "Forever your person" },
+    ],
+  },
+
   /* ---------- Chapter 4 — Memories ----------
      Add your own photographs to assets/images/ and list them here.
      Example entry: { src: "assets/images/our-photo.jpg", caption: "That day" }
      Leave the array empty to show elegant romantic placeholders. */
   memories: [
-      { src: "assets/images/us-1.jpeg", caption: "That golden afternoon" },
-      { src: "assets/images/us-2.jpg", caption: "You, laughing" },
-      { src: "assets/images/us-3.jpeg", caption: "Sunset smile" },
-      { src: "assets/images/us-4.jpeg", caption: "Joyful hug" },
-      { src: "assets/images/us-5.jpeg", caption: "Peaceful moment" },
-      { src: "assets/images/us-6.jpeg", caption: "Another memory" },
-      { src: "assets/images/us-7.jpeg", caption: "More moments" },
-      { src: "assets/images/us-8.jpeg", caption: "Another beautiful moment" },
+      { src: "assets/images/468A1606.jpg.jpeg", caption: "That golden afternoon" },
+      { src: "assets/images/468A1607.jpg.jpeg", caption: "You, laughing" },
+      { src: "assets/images/468A1611.jpg.jpeg", caption: "Sunset smile" },
+      { src: "assets/images/468A1613.jpg.jpeg", caption: "Joyful hug" },
+      { src: "assets/images/468A1618.jpg.jpeg", caption: "Peaceful moment" },
+      { src: "assets/images/468A1620.jpg.jpeg", caption: "Another beautiful memory" },
     ],
 
   /* ---------- Chapter 5 — 14 Reasons ----------
@@ -78,6 +152,7 @@ export const CONTENT = {
     { label: "Your dreams",       message: "Your dreams are worth chasing, and I hope you never stop." },
     { label: "Your uniqueness",   message: "There has never been, and will never be, another you." },
     { label: "Simply you",        message: "The best reason of all: you are you, and that is more than enough." },
+    { label: "Your Sharon",       message: "The friend who's seen every version of you and stayed. The laughter that needs no translation. The proof that you're loved in stereo." },
   ],
 
   /* ---------- Chapter 6 — Wish ---------- */

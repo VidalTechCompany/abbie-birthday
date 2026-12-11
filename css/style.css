@@ -160,6 +160,14 @@ color: var(--bg);
 .btn--gold:active { transform: translateY(-1px) scale(0.99); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
 
+.btn--coral {
+  color: var(--bg);
+  background: linear-gradient(135deg, #FF6B6B, #EE5A5A);
+  box-shadow: 0 0 40px rgba(238, 90, 90, 0.35);
+}
+.btn--coral:hover { transform: translateY(-3px); box-shadow: 0 0 55px rgba(238, 90, 90, 0.55); }
+.btn--coral:active { transform: translateY(-1px) scale(0.99); }
+
 /* ============================================================
    CHAPTER 1 — ENVELOPE
    ============================================================ */
@@ -180,6 +188,14 @@ color: var(--bg);
   background:
     radial-gradient(80% 60% at 50% 30%, var(--deep-burgundy) 0%, var(--midnight-navy) 70%);
   transition: opacity 1s var(--ease), visibility 1s;
+  overflow-y: auto;               /* ← enable scroll when content overflows */
+  -webkit-overflow-scrolling: touch;  /* smooth scroll on iOS */
+}
+.envelope-screen::-webkit-scrollbar { width: 6px; }
+.envelope-screen::-webkit-scrollbar-track { background: transparent; }
+.envelope-screen::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--gold), var(--blush));
+  border-radius: 3px;
 }
 
 .envelope-screen.is-open {
@@ -197,6 +213,48 @@ color: var(--bg);
   max-width: 34ch;
   margin: 0;
   animation: fadeUp 1.4s var(--ease) both;
+}
+
+.envelope-story {
+  max-width: 42ch;
+  margin: 0 auto 2rem;
+  padding: 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+  line-height: 1.85;
+  color: var(--ivory);
+  opacity: 0.92;
+  text-align: left;
+  animation: fadeUp 1.6s var(--ease) 0.2s both;
+  border-left: 2px solid var(--gold);
+  padding-left: 1.5rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.envelope-story p {
+  margin: 0 0 1.1em;
+  text-indent: 1.5em;
+}
+.envelope-story p:first-child { text-indent: 0; }
+.envelope-story em { font-style: italic; color: var(--blush); }
+.envelope-story strong { color: var(--gold-soft); }
+.envelope-story .story-break {
+  border: none;
+  border-top: 1px dashed rgba(216, 181, 109, 0.35);
+  margin: 1.5em 0;
+  width: 60%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 600px) {
+  .envelope-story {
+    max-width: 100%;
+    font-size: 0.9rem;
+    padding-left: 1rem;
+    border-left-width: 1.5px;
+  }
+  .envelope-story p { text-indent: 1em; }
 }
 
 .envelope-stage {
@@ -536,6 +594,91 @@ color: var(--bg);
 .letter__signature.is-visible { opacity: 1; }
 
 /* ============================================================
+   CHAPTER 3.5 — SHARON'S TOAST
+   ============================================================ */
+.sharon-toast {
+  text-align: center;
+}
+.sharon-toast .envelope-stage {
+  margin: 0 auto 1.5rem;
+}
+.sharon-toast .envelope-whisper {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  color: var(--blush);
+  text-align: center;
+  max-width: 34ch;
+  margin: 0 auto 1.5rem;
+  animation: fadeUp 1.4s var(--ease) both;
+}
+.sharon-open { position: relative; z-index: 9; }
+
+/* Sharon's Reveal */
+.sharon-reveal__paper {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto 3rem;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 3.5rem);
+  background:
+    linear-gradient(180deg, #fff5f0, #ffe8e0);
+  color: #5a2d2d;
+  border-radius: 6px;
+  box-shadow: var(--shadow-soft);
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 2.4vw, 1.28rem);
+  line-height: 1.85;
+  overflow: hidden;
+}
+.sharon-reveal__paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(238, 90, 90, 0.06) 32px);
+  pointer-events: none;
+}
+.sharon-reveal__stamp {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.4rem;
+  width: 46px; height: 46px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed rgba(238, 90, 90, 0.5);
+  border-radius: 50%;
+  color: #c44;
+  font-size: 1.4rem;
+  transform: rotate(-8deg);
+}
+.sharon-reveal__body { white-space: pre-wrap; min-height: 8rem; }
+.sharon-reveal__signature {
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  color: #c44;
+  margin-top: 1.8rem;
+  text-align: right;
+}
+.sharon-gallery {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.sharon-gallery .polaroid {
+  background: var(--ivory);
+}
+.sharon-gallery .polaroid__frame {
+  background: linear-gradient(150deg, #5a2d2d, #8b3a3a);
+}
+.sharon-gallery .polaroid__placeholder {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(238, 90, 90, 0.25), transparent 60%),
+    linear-gradient(150deg, #5a2d2d, #8b3a3a);
+}
+.sharon-gallery .polaroid__caption {
+  color: #c44;
+}
+
+/* ============================================================
    CHAPTER 4 — MEMORIES / GALLERY
    ============================================================ */
 .gallery {
@@ -839,11 +982,16 @@ color: var(--bg);
   background: radial-gradient(circle at 50% 70%, #fff6d0, #ffb43a 45%, #ff6a2a 75%, transparent 78%);
   box-shadow: 0 0 18px 6px rgba(255, 170, 60, 0.7);
   transform-origin: bottom center;
-  animation: flicker 0.18s ease-in-out infinite alternate;
-  transition: opacity 0.5s, transform 0.5s;
+  transition: opacity 0.3s, transform 0.1s;
   opacity: 0;
 }
 .candle.is-lit .candle__flame { opacity: 1; }
+/* CSS flicker only as fallback for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .candle.is-lit .candle__flame {
+    animation: flicker 0.18s ease-in-out infinite alternate;
+  }
+}
 .candle__flame::after {
   content: "";
   position: absolute;
@@ -870,9 +1018,33 @@ color: var(--bg);
   filter: blur(4px);
   opacity: 0;
   border-radius: 50%;
-  transition: opacity 0.6s;
+  transition: opacity 0.3s, transform 0.1s;
   animation: smoke 2.4s ease-out infinite;
 }
+
+/* --- Blowing states --- */
+.candle.is-blowing-out .candle__flame {
+  animation: flicker 0.06s ease-in-out infinite alternate;
+}
+.candle.is-blowing-out .candle__smoke {
+  opacity: 1;
+  animation: smoke 0.6s ease-out infinite;
+}
+
+.btn.blowing {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a5a) !important;
+  box-shadow: 0 0 40px rgba(238, 90, 90, 0.55) !important;
+}
+.btn.blowing:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 0 55px rgba(238, 90, 90, 0.75) !important;
+}
+
+@keyframes blowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(238, 90, 90, 0.4); }
+  50% { box-shadow: 0 0 40px rgba(238, 90, 90, 0.8); }
+}
+.btn.blowing { animation: blowPulse 1.2s ease-in-out infinite; }
 .cake__glow {
   position: absolute;
   top: -60px;

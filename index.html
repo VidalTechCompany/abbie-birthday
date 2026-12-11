@@ -27,16 +27,18 @@
   <!-- ============ CHAPTER 1: THE SECRET ENVELOPE ============ -->
   <section id="envelope-screen" class="envelope-screen" aria-label="A secret envelope">
     <div class="envelope-intro">
-      <p class="envelope-whisper">A little something special has been made for you...</p>
+      <p class="envelope-whisper"></p>
     </div>
 
+    <div class="envelope-story" id="envelope-story" aria-label="A story before the surprise"></div>
+
     <div class="envelope-stage">
-      <div class="envelope" id="envelope"> <!-- ✅ FIXED: Added id="envelope" here -->
+      <div class="envelope" id="envelope">
         <div class="envelope__back"></div>
         <div class="envelope__letter">
           <div class="envelope__letter-inner">
-            <span class="envelope__letter-script">For Abbie</span>
-            <span class="envelope__letter-sub">13 · 12 · 2026</span>
+            <span class="envelope__letter-script"></span>
+            <span class="envelope__letter-sub"></span>
           </div>
         </div>
         <div class="envelope__front"></div>
@@ -104,6 +106,40 @@
         <div class="letter__body" id="letter-body" aria-live="polite"></div>
         <div class="letter__signature" id="letter-signature">With love,<br /><span>Vidal</span></div>
       </div>
+    </section>
+
+    <!-- CHAPTER 3.5: SHARON'S TOAST -->
+    <section class="sharon-toast chapter" id="sharon-toast" aria-label="A toast from Sharon">
+      <p class="envelope-whisper"></p>
+      <div class="envelope-stage">
+        <div class="envelope" id="sharon-envelope">
+          <div class="envelope__back"></div>
+          <div class="envelope__letter">
+            <div class="envelope__letter-inner">
+              <span class="envelope__letter-script">For Abbie</span>
+              <span class="envelope__letter-sub">From your person</span>
+            </div>
+          </div>
+          <div class="envelope__front"></div>
+          <div class="envelope__flap"></div>
+          <button class="wax-seal" id="sharon-wax-seal" aria-label="Break the wax seal">
+            <span class="wax-seal__initials">S</span>
+          </button>
+        </div>
+      </div>
+      <button class="btn btn--coral sharon-open" id="sharon-open" type="button" disabled>
+        READ SHARON'S TOAST <span class="heart">🥂</span>
+      </button>
+    </section>
+
+    <!-- Sharon's Toast Reveal (hidden until opened) -->
+    <section class="sharon-reveal chapter" id="sharon-reveal" aria-label="Sharon's toast" hidden>
+      <div class="sharon-reveal__paper reveal">
+        <div class="sharon-reveal__stamp" aria-hidden="true">🥂</div>
+        <div class="sharon-reveal__body" id="sharon-reveal-body" aria-live="polite"></div>
+        <div class="sharon-reveal__signature" id="sharon-reveal-signature">— Sharon</div>
+      </div>
+      <div class="sharon-gallery" id="sharon-gallery"><!-- populated by gallery.js --></div>
     </section>
 
     <!-- CHAPTER 4: OUR BEAUTIFUL MEMORIES -->
