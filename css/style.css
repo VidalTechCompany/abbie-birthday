@@ -1073,9 +1073,13 @@ color: var(--bg);
   margin: 1.8rem auto 0;
   min-height: 1.4em;
   opacity: 0;
-  transition: opacity 1s var(--ease);
+  transform: translateY(20px) scale(0.98);
+  transition: opacity 1.2s var(--ease), transform 1.2s var(--ease);
 }
-.wish__message.is-visible { opacity: 1; }
+.wish__message.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
 
 /* ============================================================
    CHAPTER 7 — FINALE

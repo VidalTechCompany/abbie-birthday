@@ -17,7 +17,7 @@ export const CONTENT = {
     whisper: "A little something special has been made for you...",
     cardTitle: "For Abbie",
     cardDate: "13 · 12 · 2026",
-    button: "OPEN YOUR SURPRISE",
+    button: "UNSEAL",
     story: `The candle remembered every hand that had lit it.
 
 Not the match. Not the lighter. The *hand* — the tremor in the fingers, the held breath before the strike, the way a wrist turns inward when someone is trying not to be seen making a wish.
@@ -85,10 +85,13 @@ And the candle, waiting in the drawer, would remember her hand.`,
   letter: {
     paragraphs: [
       "Dear Abbie,",
-      "Some people make ordinary moments feel a little more beautiful simply by being themselves. Today, I want to take a moment to celebrate you — not for anything you do, but for simply being you.",
-      "I hope this year brings you the kind of happiness that stays: quiet mornings, loud laughter, and the steady feeling of being exactly where you are meant to be.",
-      "You deserve every beautiful thing this world has to offer, and so much more than a single day can hold. So today, this little corner of the internet is yours.",
-      "Happy birthday, Abbie. Keep being wonderfully, unmistakably you.",
+      "I built you a website. That's probably the most 'me' thing I've ever done — instead of writing a card, I wrote 2,000 lines of code, obsessed over particle physics for digital rose petals, and argued with a CSS gradient for three hours because the gold wasn't *quite* the right shade of 'you.'",
+      "But here's the thing: every pixel was an excuse to think about you. The countdown? I wanted to make the waiting visible. The envelope? I wanted you to have something to open. The cake? I wanted you to blow out candles even if I can't be there to watch the smoke curl toward the ceiling. The 14 reasons? I could've written 140. I stopped at 14 because the grid layout looked cleanest.",
+      "Sharon says I overthink everything. She's not wrong. But I also know how you take your tea (barely steeped, no sugar), which playlist you need at 2pm on a hard Tuesday, the exact pitch of your laugh when something's actually funny versus when you're being polite, and that you still save the crust for last because your mom told you it makes your hair curly.",
+      "I know the hard stuff too. The 312 days. The shirt. The nights the dark won. I know you've been carrying things that don't have names.",
+      "So this isn't a birthday letter. It's a witness statement. You are loved — not in the grand gesture sense (though, clearly, the gestures are grand), but in the quiet, daily, code-compiling, tea-remembering, crust-saving, stay-in-the-room-with-you sense.",
+      "This year, I hope you get adventures that scare you just enough. Love that fits like worn-in jeans. Nights where you laugh until you snort. And the quiet certainty that you never have to carry anything alone again.",
+      "Happy birthday, Abbie. You're the only one who makes the debugging worth it.",
     ],
     signature: "With love,",
     signatureName: "Vidal",
@@ -104,20 +107,20 @@ And the candle, waiting in the drawer, would remember her hand.`,
     },
     paragraphs: [
       "Hey birthday girl,",
-      "Vidal asked me to add something. Said the site needed more 'chaos energy.' He's not wrong.",
-      "We've been through a lot — the good, the messy, the 3am conversations, the silent drives, the inside jokes that make zero sense to anyone else. You're my witness. My constant. The person who knows my order before I say it.",
-      "So here's my toast: May this year bring you adventures that scare you a little, love that feels like home, and at least one night where we laugh until we can't breathe.",
-      "Happy birthday, sister. You're stuck with me. — Sharon",
+      "Vidal bribed me with wine to write this. Said the site needed 'chaos energy.' He's not wrong — I'm basically a human glitter bomb.",
+      "We've survived the good, the disastrous, the 3am spiral conversations, the silent drives where the music says everything, and an archive of inside jokes that would get us committed if anyone else heard them. You're my witness. My constant. The only person who knows my coffee order, my pizza topology, and exactly when I need silence vs. a lecture on why I'm actually right.",
+      "So here's my toast: May this year bring you adventures that terrify you just enough, love that fits like your favorite worn-in jeans, and at least one night where we laugh so hard we snort, cry, and forget our own names.",
+      "Happy birthday, sister. You're irreversibly, permanently, gloriously stuck with me. — Sharon",
     ],
     signature: "— Sharon",
     // Sharon's photos - add your high-quality images here
     memories: [
-      { src: "assets/images/468A1606.jpg.jpeg", caption: "The laugh that starts it all" },
-      { src: "assets/images/468A1607.jpg.jpeg", caption: "Caught in the act" },
-      { src: "assets/images/468A1611.jpg.jpeg", caption: "Partner in crime" },
-      { src: "assets/images/468A1613.jpg.jpeg", caption: "The look only we understand" },
-      { src: "assets/images/468A1618.jpg.jpeg", caption: "Us. Always." },
-      { src: "assets/images/468A1620.jpg.jpeg", caption: "Forever your person" },
+      { src: "assets/images/468A1606.jpg-opt.jpg", caption: "The laugh that starts it all" },
+      { src: "assets/images/468A1607.jpg-opt.jpg", caption: "Caught in the act" },
+      { src: "assets/images/468A1611.jpg-opt.jpg", caption: "Partner in crime" },
+      { src: "assets/images/468A1613.jpg-opt.jpg", caption: "The look only we understand" },
+      { src: "assets/images/468A1618.jpg-opt.jpg", caption: "Us. Always." },
+      { src: "assets/images/468A1620.jpg-opt.jpg", caption: "Forever your person" },
     ],
   },
 
@@ -126,12 +129,12 @@ And the candle, waiting in the drawer, would remember her hand.`,
      Example entry: { src: "assets/images/our-photo.jpg", caption: "That day" }
      Leave the array empty to show elegant romantic placeholders. */
   memories: [
-      { src: "assets/images/468A1606.jpg.jpeg", caption: "That golden afternoon" },
-      { src: "assets/images/468A1607.jpg.jpeg", caption: "You, laughing" },
-      { src: "assets/images/468A1611.jpg.jpeg", caption: "Sunset smile" },
-      { src: "assets/images/468A1613.jpg.jpeg", caption: "Joyful hug" },
-      { src: "assets/images/468A1618.jpg.jpeg", caption: "Peaceful moment" },
-      { src: "assets/images/468A1620.jpg.jpeg", caption: "Another beautiful memory" },
+      { src: "assets/images/468A1606.jpg-opt.jpg", caption: "That golden afternoon" },
+      { src: "assets/images/468A1607.jpg-opt.jpg", caption: "You, laughing" },
+      { src: "assets/images/468A1611.jpg-opt.jpg", caption: "Sunset smile" },
+      { src: "assets/images/468A1613.jpg-opt.jpg", caption: "Joyful hug" },
+      { src: "assets/images/468A1618.jpg-opt.jpg", caption: "Peaceful moment" },
+      { src: "assets/images/468A1620.jpg-opt.jpg", caption: "Another beautiful memory" },
     ],
 
   /* ---------- Chapter 5 — 14 Reasons ----------
@@ -160,7 +163,7 @@ And the candle, waiting in the drawer, would remember her hand.`,
     hint: "Light the candles, close your eyes, and make a wish.",
     button: "Make A Wish & Blow Out The Candles",
     message:
-      "May this new chapter bring you beautiful opportunities, unforgettable memories, happiness and everything your heart wishes for.",
+      "The smoke has risen. The wish has left your hands. Now the universe gets to do its work. Happy birthday, Abbie — may this year bring you beautiful opportunities, unforgettable memories, happiness, and everything your heart wished for.",
     candles: 5,
   },
 

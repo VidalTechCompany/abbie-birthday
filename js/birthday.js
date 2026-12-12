@@ -322,13 +322,217 @@ export function initCake({ candleCount = 5, hint, button, message }) {
       blowBtn.textContent = "✨ Wish Made!";
       hintEl.textContent = "Your wish is on its way to the stars...";
 
-      setTimeout(() => {
-        launchConfetti();
-        launchFireworks();
-        msgEl.textContent = message;
-        msgEl.classList.add("is-visible");
-      }, prefersReducedMotion() ? 100 : 700);
+      // Cinematic aftermath: smoke, lighting shift, contemplative pause
+      triggerAftermathSequence().then(() => {
+        setTimeout(() => {
+          launchConfetti();
+          launchFireworks();
+          msgEl.textContent = message;
+          msgEl.classList.add("is-visible");
+        }, prefersReducedMotion() ? 100 : 700);
+      });
     }
+  }
+
+  // Cinematic post-blow sequence: smoke ribbons, lighting shift, emotional pause
+  function triggerAftermathSequence() {
+    return new Promise((resolve) => {
+      const cakeEl = document.getElementById("cake");
+      const wishSection = document.getElementById("wish");
+      const candlesWrap = document.getElementById("cake-candles");
+      
+      // 1. Create smoke canvas overlay
+      const smokeCanvas = document.createElement("canvas");
+      smokeCanvas.className = "aftermath-smoke";
+      smokeCanvas.style.cssText = `
+        position: absolute; inset: 0; z-index: 10; pointer-events: none;
+        width: 100%; height: 100%;
+      `;
+      cakeEl.appendChild(smokeCanvas);
+      
+      const ctx = smokeCanvas.getContext("2d");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = cakeEl.getBoundingClientRect();
+      smokeCanvas.width = rect.width * dpr;
+      smokeCanvas.height = rect.height * dpr;
+      smokeCanvas.style.width = rect.width + "px";
+      smokeCanvas.style.height = rect.height + "px";
+      ctx.scale(dpr, dpr);
+      
+      // 2. Lighting shift - dim the golden glow, bring up cooler ambient
+      const cakeGlow = cakeEl.querySelector(".cake__glow");
+      if (cakeGlow) {
+        cakeGlow.style.transition = "opacity 2.5s ease-out, filter 2.5s ease-out";
+        cakeGlow.style.opacity = "0";
+        cakeGlow.style.filter = "blur(20px)";
+      }
+      
+      // Add a subtle cool overlay to the wish section
+      const coolOverlay = document.createElement("div");
+      coolOverlay.className = "aftermath-cool-overlay";
+      coolOverlay.style.cssText = `
+        position: absolute; inset: 0; z-index: 5; pointer-events: none;
+        background: radial-gradient(ellipse at center, transparent 40%, rgba(10, 8, 12, 0.6) 100%);
+        opacity: 0; transition: opacity 3s ease-out;
+      `;
+      wishSection.style.position = "relative";
+      wishSection.appendChild(coolOverlay);
+      requestAnimationFrame(() => { coolOverlay.style.opacity = "1"; });
+      
+      // 3. Smoke particles - ribbons rising and braiding
+      const smokeRibbons = [];
+      const candlePositions = [];
+      candles.forEach((c, i) => {
+        const cRect = c.getBoundingClientRect();
+        const cakeRect = cakeEl.getBoundingClientRect();
+        candlePositions.push({
+          x: (cRect.left - cakeRect.left) + cRect.width / 2,
+          y: cRect.top - cakeRect.top
+        });
+      });
+      
+      // Initialize ribbons from each candle
+      candlePositions.forEach((pos, i) => {
+        smokeRibbons.push({
+          x: pos.x,
+          y: pos.y,
+          baseX: pos.x,
+          points: [],
+          age: 0,
+          life: 8 + Math.random() * 4,
+          hue: 0,
+          saturation: 0,
+          lightness: 85 + Math.random() * 10,
+          drift: (Math.random() - 0.5) * 0.8,
+          braidPhase: i * (Math.PI * 2 / candlePositions.length),
+          thickness: 2 + Math.random() * 2
+        });
+      });
+      
+      let startTime = performance.now();
+      let resolved = false;
+      
+      function animateSmoke(now) {
+        if (resolved) return;
+        const elapsed = (now - startTime) / 1000;
+        
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        
+        // Update and draw each ribbon
+        smokeRibbons.forEach((ribbon, i) => {
+          ribbon.age += 1/60;
+          const progress = ribbon.age / ribbon.life;
+          
+          if (progress >= 1) return;
+          
+          // Ribbon rises and braids
+          const rise = progress * rect.height * 1.5;
+          const braidOffset = Math.sin(elapsed * 1.5 + ribbon.braidPhase) * (30 * (1 - progress));
+          const drift = ribbon.drift * progress * 50;
+          
+          ribbon.x = ribbon.baseX + braidOffset + drift;
+          ribbon.y = pos.y - rise;
+          
+          // Add point to trail
+          ribbon.points.push({ x: ribbon.x, y: ribbon.y, age: 0 });
+          if (ribbon.points.length > 40) ribbon.points.shift();
+          
+          // Fade out
+          const alpha = (1 - progress) * 0.7;
+          
+          // Draw ribbon as connected curve
+          if (ribbon.points.length > 2) {
+            ctx.beginPath();
+            ctx.moveTo(ribbon.points[0].x, ribbon.points[0].y);
+            for (let j = 1; j < ribbon.points.length; j++) {
+              const p = ribbon.points[j];
+              const prev = ribbon.points[j - 1];
+              const midX = (p.x + prev.x) / 2;
+              const midY = (p.y + prev.y) / 2;
+              ctx.quadraticCurveTo(prev.x, prev.y, midX, midY);
+            }
+            
+            const gradient = ctx.createLinearGradient(0, ribbon.y, 0, ribbon.y + rise);
+            gradient.addColorStop(0, `hsla(${ribbon.hue}, ${ribbon.saturation}%, ${ribbon.lightness}%, ${alpha})`);
+            gradient.addColorStop(1, `hsla(${ribbon.hue}, ${ribbon.saturation}%, ${Math.max(20, ribbon.lightness - 40)}%, 0)`);
+            
+            ctx.strokeStyle = gradient;
+            ctx.lineWidth = ribbon.thickness * (1 - progress * 0.5);
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.stroke();
+          }
+          
+          // Age trail points
+          ribbon.points.forEach(p => p.age += 1/60);
+        });
+        
+        // Remove dead ribbons
+        const alive = smokeRibbons.filter(r => r.age / r.life < 1);
+        if (alive.length === 0 && elapsed > 4) {
+          resolved = true;
+          // Cleanup
+          smokeCanvas.style.transition = "opacity 1.5s ease-out";
+          smokeCanvas.style.opacity = "0";
+          coolOverlay.style.transition = "opacity 2s ease-out";
+          coolOverlay.style.opacity = "0";
+          setTimeout(() => {
+            smokeCanvas.remove();
+            coolOverlay.remove();
+            if (cakeGlow) {
+              cakeGlow.style.transition = "";
+              cakeGlow.style.opacity = "";
+              cakeGlow.style.filter = "";
+            }
+            resolve();
+          }, 1500);
+          return;
+        }
+        
+        requestAnimationFrame(animateSmoke);
+      }
+      
+      requestAnimationFrame(animateSmoke);
+      
+      // 4. Update hint text with contemplative messaging
+      const messages = [
+        "The smoke carries it upward...",
+        "Five ribbons, one breath, one wish.",
+        "The room holds its breath with you.",
+        "Somewhere, the universe is listening."
+      ];
+      let msgIndex = 0;
+      const msgInterval = setInterval(() => {
+        if (msgIndex < messages.length) {
+          hintEl.textContent = messages[msgIndex];
+          msgIndex++;
+        } else {
+          clearInterval(msgInterval);
+        }
+      }, 900);
+      
+      // Fallback timeout
+      setTimeout(() => {
+        if (!resolved) {
+          resolved = true;
+          clearInterval(msgInterval);
+          smokeCanvas.style.transition = "opacity 1.5s ease-out";
+          smokeCanvas.style.opacity = "0";
+          coolOverlay.style.transition = "opacity 2s ease-out";
+          coolOverlay.style.opacity = "0";
+          setTimeout(() => {
+            smokeCanvas.remove();
+            coolOverlay.remove();
+            if (cakeGlow) {
+              cakeGlow.style.transition = "";
+              cakeGlow.style.opacity = "";
+              cakeGlow.style.filter = "";
+            }
+            resolve();
+          }, 1500);
+        }
+      }, 6000);
+    });
   }
 
   // Blow button - starts/stops microphone listening
